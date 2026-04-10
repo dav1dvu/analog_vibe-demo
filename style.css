@@ -1,14 +1,19 @@
 :root {
-    --bg-color: #FAF7F2;
-    --text-main: #292524;
-    --text-muted: #78716c;
-    --primary: #b45309; 
-    --primary-hover: #d97706; 
-    --white: #ffffff;
-    --border: #e7e5e4;
-    --stone-900: #1c1917;
+    /* MÀU NỀN & MÀU CHỮ CƠ BẢN */
+    --bg-color: #FFF8EA; /* Màu kem sáng làm nền trang, cực kỳ dịu mắt và cổ điển */
+    --text-main: #1a1a1a; /* Màu đen tuyền (hơi xám nhẹ) để văn bản luôn sắc nét, dễ đọc nhất */
+    --text-muted: #594545; /* Nâu đen đậm dùng cho chữ phụ, chữ chú thích */
+    --white: #ffffff; /* Giữ màu trắng tinh cho các thẻ nền Card sản phẩm để tạo độ nổi */
+
+    /* MÀU CHỦ ĐẠO (BRAND COLORS) */
+    --primary: #815B5B; /* Nâu đỏ trầm làm màu chủ đạo (Logo, icon, nút bấm chính) */
+    --primary-hover: #9E7676; /* Nâu hồng đất nhạt hơn dùng cho hiệu ứng lướt chuột (hover) */
     
-    /* BỔ SUNG BIẾN FONT TẠI ĐÂY */
+    /* MÀU VIỀN & MẢNG KHỐI LỚN */
+    --border: rgba(158, 118, 118, 0.3); /* Dùng chính màu #9E7676 pha loãng làm viền nhẹ nhàng */
+    --stone-900: #594545; /* Dùng nâu tối nhất cho Footer và Sidebar Admin tạo sự trầm ấm thay vì dùng màu đen kịt */
+
+    /* FONT CHỮ VINTAGE */
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Lora', serif;
 }

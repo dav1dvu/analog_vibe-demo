@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnalogVibe - Máy Ảnh Classic</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="navigate('home')">
+                <i class="fa-solid fa-camera"></i>
+                <span>Analog<span>Vibe</span></span>
+            </div>
+            <ul class="nav-links">
+                <li onclick="navigate('home')">Trang chủ</li>
+                <li onclick="navigate('buy_camera')">Mua Máy</li>
+                <li onclick="navigate('rent_camera')">Thuê Máy</li>
+                <li onclick="navigate('film')">Cuộn Film</li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-content">
+        <section id="view-home" class="view active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Giữ Lại Từng <span>Khoảnh Khắc</span></h1>
+                    <p>Khám phá bộ sưu tập máy ảnh cơ cổ điển, cuộn film analog và phụ kiện chất lượng.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="navigate('buy_camera')">Mua Máy Ảnh</button>
+                        <button class="btn-outline" onclick="navigate('rent_camera')">Thuê Máy Trải Nghiệm</button>
+                    </div>
+                </div>
+            </div>
+            <div class="features container">
+                <div class="feature-box">
+                    <i class="fa-solid fa-camera-retro"></i>
+                    <h3>Đa Dạng Thiết Bị</h3>
+                    <p>Từ SLR cho người mới đến Rangefinder chuyên nghiệp, luôn sẵn sàng trên kệ.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fa-solid fa-film"></i>
+                    <h3>Kho Film Khổng Lồ</h3>
+                    <p>Cập nhật liên tục các mã film hot nhất từ Kodak, Fujifilm, Ilford.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-shop" class="view">
+            <div class="container">
+                <h2 id="shop-title" class="page-title">Cửa Hàng</h2>
+                <div id="product-grid" class="product-grid"></div>
+            </div>
+        </section>
+
+        <section id="view-checkout" class="view">
+            <div class="container checkout-container">
+                <h2 class="page-title">Thông Tin Giao Hàng</h2>
+                <form id="checkout-form" onsubmit="processCheckout(event)">
+                    <div class="form-group">
+                        <label>Họ và Tên</label>
+                        <input type="text" id="cust-name" required placeholder="Nguyễn Văn A">
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <input type="tel" id="cust-phone" required placeholder="0901234567">
+                    </div>
+                    <div class="form-group">
+                        <label>Địa chỉ nhận hàng</label>
+                        <textarea id="cust-address" required rows="3" placeholder="Số nhà, tên đường..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Xác Nhận Đặt Hàng</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="view-admin-login" class="view">
+            <div class="admin-login-box">
+                <div class="text-center mb-1">
+                    <i class="fa-solid fa-lock" style="font-size: 2rem; color: var(--primary);"></i>
+                    <h2>Quản Trị Viên</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">(admin / admin123)</p>
+                </div>
+                <form onsubmit="handleAdminLogin(event)">
+                    <p id="login-error" style="color: red; font-size: 0.85rem; display: none; text-align: center;">Sai tài khoản hoặc mật khẩu!</p>
+                    <div class="form-group">
+                        <label>Tài khoản</label>
+                        <input type="text" id="admin-user" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu</label>
+                        <input type="password" id="admin-pass" required>
+                    </div>
+                    <button type="submit" class="btn-primary w-100" style="background: var(--text-main)">Đăng Nhập</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="view-admin-dashboard" class="view">
+            <div class="admin-layout">
+                <aside class="admin-sidebar">
+                    <h3>Admin<span>Panel</span></h3>
+                    <ul>
+                        <li onclick="switchAdminTab('orders')" id="tab-orders" class="active-tab"><i class="fa-solid fa-box"></i> Quản lý Đơn hàng</li>
+                        <li onclick="switchAdminTab('products')" id="tab-products"><i class="fa-solid fa-camera"></i> Quản lý Kho hàng</li>
+                        <li onclick="logoutAdmin()" style="color: #ef4444; margin-top: auto;"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</li>
+                    </ul>
+                </aside>
+                <div class="admin-content">
+                    <h2 id="admin-title">Quản Lý Đơn Hàng</h2>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead id="admin-thead">
+                                </thead>
+                            <tbody id="admin-tbody">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>Analog<span>Vibe</span></h3>
+                <p>Nơi lưu giữ linh hồn của nhiếp ảnh. Chuyên mua bán, trao đổi, cho thuê máy ảnh cơ và các phụ kiện film.</p>
+            </div>
+            <div>
+                <h4>Hệ Thống</h4>
+                <p>Thứ 2 - Thứ 6: 09:00 - 20:00</p>
+                <p>Thứ 7 - CN: 09:00 - 21:00</p>
+                <button onclick="navigate('admin_login')" class="btn-admin-link"><i class="fa-solid fa-lock"></i> Đăng nhập quản trị</button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-overlay" onclick="toggleCart()"></div>
+    <div id="cart-drawer">
+        <div class="cart-header">
+            <h2>Giỏ Hàng</h2>
+            <i class="fa-solid fa-xmark close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Tổng:</span>
+                <span id="cart-total-price">0đ</span>
+            </div>
+            <button class="btn-primary w-100" onclick="goToCheckout()">Thanh Toán Ngay</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
